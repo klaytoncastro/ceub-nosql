@@ -35,6 +35,15 @@ services:
 
 ## Práticas
 
+Depois de realizar o Desafio `Try Neo4j with Movie Graph`, você pode usar a query abaixo sempre que for necessário remover todos os objetos do banco: 
+
+```sql
+MATCH (n)
+OPTIONAL MATCH (n)-[r]-()
+WITH n,r LIMIT 50000
+DELETE n,r
+RETURN count(n) as deletedNodesCount
+```
 
 ### Desafio 1: Modelagem Astronômica com Grafos
 
