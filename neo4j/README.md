@@ -67,7 +67,6 @@ Acesse o link a seguir e verifique as colunas úteis para construir seu dataset:
 
 Há vários outros recursos disponívels para explorar no site ExoPlanetArchive: `https://exoplanetarchive.ipac.caltech.edu/`
 
-
 ### Relacionamentos
 
 - **Nós**:
@@ -120,6 +119,7 @@ A primeira linha do arquivo limpo deve começar com `rowid,pl_name,hostname`. O 
 Na instância utilizada, `SHOW SETTINGS` retornou `/var/lib/neo4j` para `server.directories.import`. Copie o arquivo para esse caminho:
 
 ```bash
+CONTAINER=devneo4j
 docker cp exoplanets_clean.csv "$CONTAINER":/var/lib/neo4j/exoplanets_clean.csv
 docker exec -u neo4j "$CONTAINER" head -n 1 /var/lib/neo4j/exoplanets_clean.csv
 ```
